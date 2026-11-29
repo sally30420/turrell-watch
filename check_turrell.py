@@ -51,23 +51,3 @@ for when, url in slots[:5]:            # 一次最多推播 5 則
 if len(slots) > 5:
     requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=f"另外還有 {len(slots) - 5} 個場次有位子".encode(),
                   timeout=10)
-
-name: Turrell ticket watch
-
-on:
-  schedule:
-    - cron: "*/15 * * * *"
-  workflow_dispatch:
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install requests
-      - run: python check_turrell.py
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
